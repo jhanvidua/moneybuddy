@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Money Buddy - Your Smart Financial Assistant for Indians</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --secondary: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+            --text-secondary: #6B7280;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #EBF4FF 0%, #E0E7FF 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .disclaimer {
+            background: #FEF3C7;
+            border: 1px solid #FCD34D;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #92400E;
+            display: inline-block;
+        }
+        
+        /* Analysis Button Section - Sticky Top */
+        .analysis-button-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        
+        .progress-container {
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        /* Session Bar */
+        .session-bar {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .session-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-outline {
+            padding: 8px 16px;
+            font-size: 14px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-icon {
+            font-size: 24px;
+        }
+        
+        .section-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-complete {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .status-incomplete {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .form-helper {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+        
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: #CBD5E1;
+            font-weight: 400;
+            font-style: italic;
+        }
+        
+        /* Expense Grid */
+        .expense-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .expense-item {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .expense-item:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+        
+        .expense-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .expense-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Goals Section */
+        .goal-item {
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .goal-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+        }
+        
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .goal-name {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .goal-amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .goal-details {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .goal-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        /* Investment Checkboxes */
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .investment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .investment-option:hover {
+            background: white;
+            border: 1px solid var(--primary);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Analysis Section */
+        .analysis-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        /* Alert Styles */
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-info {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            color: #1E40AF;
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .expense-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .investment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .expense-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🤖 AI Money Buddy</div>
+            <div class="tagline">Your Smart Financial Assistant | Personalized Money Management for Indians</div>
+            <div class="disclaimer">
+                ⚠️ <strong>Disclaimer:</strong> All projections are estimates based on current market conditions. Actual results may vary.
+            </div>
+        </div>
+        
+        <!-- Session Management -->
+        <div class="session-bar">
+            <div class="session-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div>
+                    <div style="font-weight: 600;" id="sessionName">User Session</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">Session ID: <span id="sessionId"></span></div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-outline" onclick="newSession()">🔄 New</button>
+                <button class="btn btn-outline" onclick="saveSession()">💾 Save</button>
+                <button class="btn btn-outline" onclick="loadSession()">📁 Load</button>
+            </div>
+        </div>
+        
+        <!-- Analysis Button Section (Sticky) -->
+        <div class="analysis-button-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="completionProgress" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="completionText">0% Complete</span>
+                    <span id="remainingFields">Fill all sections below to unlock analysis</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary btn-full" id="analyzeBtn" onclick="generateAnalysis()" disabled>
+                <span class="loading" id="loadingIcon" style="display: none;"></span>
+                <span id="analyzeText">🔒 Complete All Sections to Generate AI Analysis</span>
+            </button>
+            
+            <div style="margin-top: 10px; font-size: 12px; color: var(--text-secondary); text-align: center;">
+                <div id="missingFieldsHint"></div>
+            </div>
+        </div>
+        
+        <!-- 1. Personal Profile Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-icon">👤</span>
+                    Personal Profile
+                </div>
+                <span class="section-status" id="profileStatus">Incomplete</span>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" class="form-input" id="userName" placeholder="Enter your name" oninput="checkFormCompletion()">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-input" id="age" placeholder="e.g., 28" oninput="checkFormCompletion()">
+                    <div class="form-helper">Affects risk profile & investment strategy</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">City Type</label>
+                    <select class="form-select" id="cityTier" onchange="checkFormCompletion()">
+                        <option value="metro">Metro (Mumbai, Delhi, Bangalore)</option>
+                        <option value="tier1">Tier 1 (Pune, Ahmedabad, Surat)</option>
+                        <option value="tier2">Tier 2/3 (Other cities)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Monthly Income (₹ after tax)</label>
+                    <input type="text" class="form-input" id="income" placeholder="e.g., 50,000" oninput="formatIndianNumber(this); updateStats(); checkFormCompletion()">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Risk Appetite</label>
+                    <select class="form-select" id="riskProfile" onchange="checkFormCompletion()">
+                        <option value="conservative">Conservative (Safety First)</option>
+                        <option value="moderate">Moderate (Balanced Growth)</option>
+                        <option value="aggressive">Aggressive (High Growth)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Current Savings (₹)</label>
+                    <input type="text" class="form-input" id="savings" placeholder="e.g., 1,00,000" oninput="formatIndianNumber(this); updateStats(); checkFormCompletion()">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Total Debt/Loans (₹)</label>
+                    <input type="text" class="form-input" id="debt" placeholder="e.g., 0" oninput="formatIndianNumber(this); updateStats(); checkFormCompletion()">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2. Monthly Expenses Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-icon">💸</span>
+                    Monthly Expense Breakdown
+                </div>
+                <span class="section-status" id="expenseStatus">Incomplete</span>
+            </div>
+            
+            <div class="alert alert-info">
+                💡 Break down your expenses for accurate analysis and optimization suggestions
+            </div>
+            
+            <div style="margin-bottom: 20px; padding: 15px; background: var(--light); border-radius: 10px;">
+                <strong>Total Monthly Expenses: ₹<span id="totalExpenseDisplay">0</span></strong>
+            </div>
+            
+            <div class="expense-grid">
+                <div class="expense-item">
+                    <div class="expense-label">🏠 Rent/EMI</div>
+                    <input type="text" class="expense-input" id="exp-rent" placeholder="e.g., 15,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🛒 Groceries</div>
+                    <input type="text" class="expense-input" id="exp-groceries" placeholder="e.g., 5,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🍔 Food & Dining</div>
+                    <input type="text" class="expense-input" id="exp-food" placeholder="e.g., 3,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🚗 Transport</div>
+                    <input type="text" class="expense-input" id="exp-transport" placeholder="e.g., 2,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">📱 Mobile/Internet</div>
+                    <input type="text" class="expense-input" id="exp-utilities" placeholder="e.g., 1,500" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">👩‍🍳 Maid/Cook</div>
+                    <input type="text" class="expense-input" id="exp-maid" placeholder="e.g., 3,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">👔 Laundry/Iron</div>
+                    <input type="text" class="expense-input" id="exp-laundry" placeholder="e.g., 500" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🎬 Entertainment</div>
+                    <input type="text" class="expense-input" id="exp-entertainment" placeholder="e.g., 2,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">📺 Subscriptions</div>
+                    <input type="text" class="expense-input" id="exp-subscriptions" placeholder="e.g., 1,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🏥 Medical</div>
+                    <input type="text" class="expense-input" id="exp-medical" placeholder="e.g., 1,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🛍️ Shopping</div>
+                    <input type="text" class="expense-input" id="exp-shopping" placeholder="e.g., 3,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">📚 Education</div>
+                    <input type="text" class="expense-input" id="exp-education" placeholder="e.g., 0" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">💳 EMIs</div>
+                    <input type="text" class="expense-input" id="exp-emis" placeholder="e.g., 0" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">👨‍👩‍👧 Family</div>
+                    <input type="text" class="expense-input" id="exp-family" placeholder="e.g., 5,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">🏋️ Gym/Sports</div>
+                    <input type="text" class="expense-input" id="exp-gym" placeholder="e.g., 1,500" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+                <div class="expense-item">
+                    <div class="expense-label">💡 Other</div>
+                    <input type="text" class="expense-input" id="exp-other" placeholder="e.g., 2,000" oninput="updateTotalExpenses(); formatIndianNumber(this)">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3. Financial Goals Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-icon">🎯</span>
+                    Financial Goals (Optional)
+                </div>
+                <span class="section-status status-complete" id="goalsStatus">Optional</span>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">What are you saving for?</label>
+                    <select class="form-select" id="goalType" onchange="updateGoalAmount()">
+                        <option value="emergency">Emergency Fund (6 months)</option>
+                        <option value="house">House Down Payment</option>
+                        <option value="car">Car Purchase</option>
+                        <option value="wedding">Wedding Expenses</option>
+                        <option value="education">Higher Education</option>
+                        <option value="retirement">Retirement Corpus</option>
+                        <option value="business">Start a Business</option>
+                        <option value="travel">International Travel</option>
+                        <option value="custom">Custom Goal</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Amount Needed (₹)</label>
+                    <input type="text" class="form-input" id="goalAmount" placeholder="e.g., 10,00,000" oninput="formatIndianNumber(this)">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Timeline</label>
+                    <select class="form-select" id="goalTime">
+                        <option value="6">6 months</option>
+                        <option value="12">1 year</option>
+                        <option value="24">2 years</option>
+                        <option value="36">3 years</option>
+                        <option value="60">5 years</option>
+                        <option value="120">10 years</option>
+                        <option value="240">20 years</option>
+                        <option value="360">30 years</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="addGoal()">➕ Add Goal</button>
+                </div>
+            </div>
+            
+            <div id="goalsList" style="margin-top: 20px;">
+                <div style="text-align: center; padding: 20px; color: var(--text-secondary);">
+                    No goals added yet. Add your financial goals above (optional)
+                </div>
+            </div>
+        </div>
+        
+        <!-- 4. Current Investments Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-icon">📈</span>
+                    Current Investments (Optional)
+                </div>
+                <span class="section-status status-complete" id="investmentStatus">Optional</span>
+            </div>
+            
+            <p style="margin-bottom: 15px; color: var(--text-secondary); font-size: 14px;">
+                Select your existing investments for better recommendations
+            </p>
+            
+            <div class="investment-grid">
+                <label class="investment-option">
+                    <input type="checkbox" value="savings" onchange="updateInvestments()">
+                    <span>💰 Savings Account</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="fd" onchange="updateInvestments()">
+                    <span>🏦 Fixed Deposits (FD)</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="rd" onchange="updateInvestments()">
+                    <span>📅 Recurring Deposits (RD)</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="ppf" onchange="updateInvestments()">
+                    <span>🔒 PPF</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="epf" onchange="updateInvestments()">
+                    <span>💼 EPF</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="nps" onchange="updateInvestments()">
+                    <span>🏛️ NPS</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="mf-equity" onchange="updateInvestments()">
+                    <span>📊 Equity Mutual Funds</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="mf-debt" onchange="updateInvestments()">
+                    <span>📉 Debt Mutual Funds</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="stocks" onchange="updateInvestments()">
+                    <span>📈 Direct Stocks</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="gold" onchange="updateInvestments()">
+                    <span>🥇 Gold</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="real-estate" onchange="updateInvestments()">
+                    <span>🏘️ Real Estate</span>
+                </label>
+                <label class="investment-option">
+                    <input type="checkbox" value="crypto" onchange="updateInvestments()">
+                    <span>₿ Cryptocurrency</span>
+                </label>
+            </div>
+        </div>
+        
+        <!-- Stats Display -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="monthlySavingsDisplay">₹0</div>
+                <div class="stat-label">Monthly Savings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="savingsRateDisplay">0%</div>
+                <div class="stat-label">Savings Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="fireDisplay">₹0</div>
+                <div class="stat-label">FIRE Target</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="netWorthDisplay">₹0</div>
+                <div class="stat-label">Net Worth</div>
+            </div>
+        </div>
+        
+        <!-- Analysis Results Section -->
+        <div class="analysis-section" id="analysisSection">
+            <div style="text-align: center; padding: 60px 20px;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🤖</div>
+                <h2 style="font-size: 24px; margin-bottom: 10px; color: var(--dark);">AI Money Buddy is Ready!</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Fill in your information above and I'll create your personalized financial plan with:</p>
+                <div style="display: grid; gap: 10px; max-width: 400px; margin: 0 auto; text-align: left;">
+                    <div>✅ Next month action plan</div>
+                    <div>✅ Specific mutual fund recommendations</div>
+                    <div>✅ Expense optimization strategies</div>
+                    <div>✅ Tax-saving tips</div>
+                    <div>✅ Wealth building roadmap</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Session Management
+        let sessionData = {
+            id: generateSessionId(),
+            name: 'User',
+            profile: {},
+            expenses: {},
+            goals: [],
+            investments: []
+        };
+        
+        // User data
+        let userData = {
+            goals: [],
+            investments: []
+        };
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeSession();
+            updateStats();
+            checkFormCompletion();
+            
+            // Add event listeners
+            document.querySelectorAll('input, select').forEach(element => {
+                element.addEventListener('input', checkFormCompletion);
+                element.addEventListener('change', checkFormCompletion);
+            });
+        });
+        
+        // Generate unique session ID
+        function generateSessionId() {
+            return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Initialize session
+        function initializeSession() {
+            const savedSession = localStorage.getItem('currentSession');
+            if (savedSession) {
+                sessionData = JSON.parse(savedSession);
+                loadSessionData();
+            }
+            document.getElementById('sessionId').textContent = sessionData.id.substr(-8);
+        }
+        
+        // New session
+        function newSession() {
+            if (confirm('Start a new session? Current data will be saved.')) {
+                saveSession();
+                sessionData = {
+                    id: generateSessionId(),
+                    name: 'User',
+                    profile: {},
+                    expenses: {},
+                    goals: [],
+                    investments: []
+                };
+                clearAllFields();
+                document.getElementById('sessionId').textContent = sessionData.id.substr(-8);
+            }
+        }
+        
+        // Save session
+        function saveSession() {
+            collectSessionData();
+            localStorage.setItem('currentSession', JSON.stringify(sessionData));
+            localStorage.setItem('session_' + sessionData.id, JSON.stringify(sessionData));
+            showNotification('Session saved!');
+        }
+        
+        // Load session
+        function loadSession() {
+            const sessions = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('session_') && key !== 'currentSession') {
+                    sessions.push(JSON.parse(localStorage.getItem(key)));
+                }
+            }
+            
+            if (sessions.length === 0) {
+                alert('No saved sessions found');
+                return;
+            }
+            
+            const sessionList = sessions.map(s => `${s.name} - ${s.id.substr(-8)}`).join('\n');
+            const selected = prompt(`Select a session:\n${sessionList}\n\nEnter session ID:`);
+            
+            if (selected) {
+                const session = sessions.find(s => s.id.includes(selected));
+                if (session) {
+                    sessionData = session;
+                    loadSessionData();
+                    showNotification('Session loaded!');
+                }
+            }
+        }
+        
+        // Collect session data
+        function collectSessionData() {
+            sessionData.name = document.getElementById('userName').value || 'User';
+            sessionData.profile = {
+                age: document.getElementById('age').value,
+                cityTier: document.getElementById('cityTier').value,
+                income: document.getElementById('income').value,
+                savings: document.getElementById('savings').value,
+                debt: document.getElementById('debt').value,
+                riskProfile: document.getElementById('riskProfile').value
+            };
+            
+            const expenseFields = ['rent', 'groceries', 'food', 'transport', 'utilities', 'maid', 'laundry', 
+                                   'entertainment', 'subscriptions', 'medical', 'shopping', 'education', 
+                                   'emis', 'family', 'gym', 'other'];
+            sessionData.expenses = {};
+            expenseFields.forEach(field => {
+                const value = document.getElementById('exp-' + field).value;
+                if (value) sessionData.expenses[field] = value;
+            });
+        }
+        
+        // Load session data
+        function loadSessionData() {
+            if (sessionData.name) {
+                document.getElementById('userName').value = sessionData.name;
+                document.getElementById('userAvatar').textContent = sessionData.name.charAt(0).toUpperCase();
+            }
+            
+            if (sessionData.profile) {
+                Object.keys(sessionData.profile).forEach(key => {
+                    if (sessionData.profile[key] && document.getElementById(key)) {
+                        document.getElementById(key).value = sessionData.profile[key];
+                    }
+                });
+            }
+            
+            if (sessionData.expenses) {
+                Object.keys(sessionData.expenses).forEach(field => {
+                    const element = document.getElementById('exp-' + field);
+                    if (element) element.value = sessionData.expenses[field];
+                });
+            }
+            
+            if (sessionData.goals) {
+                userData.goals = sessionData.goals;
+                updateGoalsList();
+            }
+            
+            updateStats();
+            updateTotalExpenses();
+            checkFormCompletion();
+        }
+        
+        // Clear all fields
+        function clearAllFields() {
+            document.querySelectorAll('input').forEach(input => input.value = '');
+            document.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+            userData.goals = [];
+            updateGoalsList();
+            updateStats();
+            checkFormCompletion();
+        }
+        
+        // Check form completion
+        function checkFormCompletion() {
+            const requiredFields = {
+                'userName': { name: 'Name', section: 'Profile' },
+                'age': { name: 'Age', section: 'Profile' },
+                'income': { name: 'Income', section: 'Profile' },
+                'savings': { name: 'Savings', section: 'Profile' }
+            };
+            
+            let profileComplete = true;
+            let expensesComplete = false;
+            let missingFields = [];
+            
+            // Check profile fields
+            for (let field in requiredFields) {
+                if (!document.getElementById(field).value) {
+                    profileComplete = false;
+                    missingFields.push(requiredFields[field].name);
+                }
+            }
+            
+            // Check expenses (at least 5 filled)
+            const expenseFields = ['rent', 'groceries', 'food', 'transport', 'utilities', 'maid', 'laundry', 
+                                   'entertainment', 'subscriptions', 'medical', 'shopping', 'education', 
+                                   'emis', 'family', 'gym', 'other'];
+            let expensesFilled = 0;
+            expenseFields.forEach(field => {
+                if (parseIndianNumber(document.getElementById('exp-' + field).value) > 0) {
+                    expensesFilled++;
+                }
+            });
+            
+            if (expensesFilled >= 5) {
+                expensesComplete = true;
+            } else {
+                missingFields.push(`Expenses (${5 - expensesFilled} more)`);
+            }
+            
+            // Update section statuses
+            const profileStatus = document.getElementById('profileStatus');
+            profileStatus.textContent = profileComplete ? 'Complete' : 'Incomplete';
+            profileStatus.className = profileComplete ? 'section-status status-complete' : 'section-status status-incomplete';
+            
+            const expenseStatus = document.getElementById('expenseStatus');
+            expenseStatus.textContent = expensesComplete ? 'Complete' : 'Incomplete';
+            expenseStatus.className = expensesComplete ? 'section-status status-complete' : 'section-status status-incomplete';
+            
+            // Calculate completion percentage
+            const totalRequired = 2; // Profile + Expenses
+            const completed = (profileComplete ? 1 : 0) + (expensesComplete ? 1 : 0);
+            const percentage = Math.round((completed / totalRequired) * 100);
+            
+            // Update progress bar
+            const progressFill = document.getElementById('completionProgress');
+            progressFill.style.width = percentage + '%';
+            document.getElementById('completionText').textContent = percentage + '% Complete';
+            
+            // Update button state
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const analyzeText = document.getElementById('analyzeText');
+            const missingFieldsHint = document.getElementById('missingFieldsHint');
+            
+            if (percentage === 100) {
+                analyzeBtn.disabled = false;
+                analyzeBtn.style.opacity = '1';
+                analyzeText.textContent = '🤖 Generate AI Financial Analysis';
+                document.getElementById('remainingFields').textContent = 'Ready for analysis!';
+                missingFieldsHint.innerHTML = '<span style="color: var(--secondary);">✅ All required sections completed!</span>';
+                progressFill.style.background = 'linear-gradient(90deg, var(--secondary), #059669)';
+            } else {
+                analyzeBtn.disabled = true;
+                analyzeBtn.style.opacity = '0.5';
+                analyzeText.textContent = '🔒 Complete All Sections to Generate AI Analysis';
+                document.getElementById('remainingFields').textContent = 'Complete Profile & Expenses sections';
+                
+                if (missingFields.length > 0) {
+                    missingFieldsHint.innerHTML = `<span style="color: var(--danger);">Missing: ${missingFields.join(', ')}</span>`;
+                }
+                progressFill.style.background = percentage >= 50 ? 
+                    'linear-gradient(90deg, var(--warning), var(--primary))' : 
+                    'linear-gradient(90deg, var(--danger), var(--warning))';
+            }
+        }
+        
+        // Format Indian number
+        function formatIndianNumber(input) {
+            let value = input.value.replace(/,/g, '');
+            if (!isNaN(value) && value !== '') {
+                input.value = numberToIndianFormat(value);
+            }
+        }
+        
+        function numberToIndianFormat(num) {
+            num = parseInt(num);
+            if (isNaN(num)) return '';
+            
+            const str = num.toString();
+            let lastThree = str.substring(str.length - 3);
+            const otherNumbers = str.substring(0, str.length - 3);
+            if (otherNumbers !== '') {
+                lastThree = ',' + lastThree;
+            }
+            return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+        }
+        
+        function parseIndianNumber(str) {
+            if (!str) return 0;
+            return parseFloat(str.toString().replace(/,/g, '')) || 0;
+        }
+        
+        // Update total expenses
+        function updateTotalExpenses() {
+            const expenseFields = ['rent', 'groceries', 'food', 'transport', 'utilities', 'maid', 'laundry', 
+                                   'entertainment', 'subscriptions', 'medical', 'shopping', 'education', 
+                                   'emis', 'family', 'gym', 'other'];
+            
+            let total = 0;
+            expenseFields.forEach(field => {
+                total += parseIndianNumber(document.getElementById('exp-' + field).value);
+            });
+            
+            document.getElementById('totalExpenseDisplay').textContent = numberToIndianFormat(total);
+            updateStats();
+            checkFormCompletion();
+        }
+        
+        // Update stats
+        function updateStats() {
+            const income = parseIndianNumber(document.getElementById('income').value);
+            const savings = parseIndianNumber(document.getElementById('savings').value);
+            const debt = parseIndianNumber(document.getElementById('debt').value);
+            const expenses = getTotalExpenses();
+            
+            const monthlySavings = Math.max(0, income - expenses);
+            const savingsRate = income > 0 ? (monthlySavings / income * 100) : 0;
+            const fireTarget = expenses * 12 * 25;
+            const netWorth = savings - debt;
+            
+            document.getElementById('monthlySavingsDisplay').textContent = '₹' + numberToIndianFormat(monthlySavings);
+            document.getElementById('savingsRateDisplay').textContent = savingsRate.toFixed(1) + '%';
+            document.getElementById('fireDisplay').textContent = '₹' + (fireTarget > 10000000 ? 
+                (fireTarget / 10000000).toFixed(1) + 'Cr' : 
+                (fireTarget / 100000).toFixed(1) + 'L');
+            document.getElementById('netWorthDisplay').textContent = '₹' + numberToIndianFormat(netWorth);
+        }
+        
+        // Get total expenses
+        function getTotalExpenses() {
+            const expenseFields = ['rent', 'groceries', 'food', 'transport', 'utilities', 'maid', 'laundry', 
+                                   'entertainment', 'subscriptions', 'medical', 'shopping', 'education', 
+                                   'emis', 'family', 'gym', 'other'];
+            let total = 0;
+            expenseFields.forEach(field => {
+                total += parseIndianNumber(document.getElementById('exp-' + field).value);
+            });
+            return total;
+        }
+        
+        // Update goal amount
+        function updateGoalAmount() {
+            const goalType = document.getElementById('goalType').value;
+            const expenses = getTotalExpenses();
+            
+            const suggestions = {
+                'emergency': expenses * 6,
+                'house': 2000000,
+                'car': 800000,
+                'wedding': 1500000,
+                'education': 2000000,
+                'retirement': parseIndianNumber(document.getElementById('income').value) * 12 * 20,
+                'business': 1000000,
+                'travel': 200000
+            };
+            
+            if (suggestions[goalType]) {
+                document.getElementById('goalAmount').value = numberToIndianFormat(suggestions[goalType]);
+            }
+        }
+        
+        // Add goal
+        function addGoal() {
+            const type = document.getElementById('goalType').value;
+            const typeText = document.getElementById('goalType').options[document.getElementById('goalType').selectedIndex].text;
+            const amount = parseIndianNumber(document.getElementById('goalAmount').value);
+            const timeline = parseInt(document.getElementById('goalTime').value);
+            
+            if (!amount) {
+                alert('Please enter the amount needed');
+                return;
+            }
+            
+            userData.goals.push({
+                id: Date.now(),
+                type: type,
+                name: typeText,
+                amount: amount,
+                timeline: timeline
+            });
+            
+            sessionData.goals = userData.goals;
+            updateGoalsList();
+            showNotification('Goal added!');
+        }
+        
+        // Update goals list
+        function updateGoalsList() {
+            const container = document.getElementById('goalsList');
+            if (userData.goals.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: var(--text-secondary);">
+                        No goals added yet. Add your financial goals above (optional)
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = userData.goals.map(goal => `
+                <div class="goal-item">
+                    <div class="goal-header">
+                        <div class="goal-name">
+                            ${getGoalIcon(goal.type)} ${goal.name}
+                        </div>
+                        <button class="goal-remove" onclick="removeGoal(${goal.id})">Remove</button>
+                    </div>
+                    <div class="goal-amount">₹${numberToIndianFormat(goal.amount)}</div>
+                    <div class="goal-details">
+                        <span>📅 ${goal.timeline} months</span>
+                        <span>💰 ₹${numberToIndianFormat(Math.ceil(goal.amount / goal.timeline))}/month</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Get goal icon
+        function getGoalIcon(type) {
+            const icons = {
+                'emergency': '🛡️',
+                'house': '🏠',
+                'car': '🚗',
+                'wedding': '💑',
+                'education': '🎓',
+                'retirement': '🏖️',
+                'business': '💼',
+                'travel': '✈️',
+                'custom': '🎯'
+            };
+            return icons[type] || '🎯';
+        }
+        
+        // Remove goal
+        function removeGoal(id) {
+            userData.goals = userData.goals.filter(g => g.id !== id);
+            sessionData.goals = userData.goals;
+            updateGoalsList();
+        }
+        
+        // Update investments
+        function updateInvestments() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            userData.investments = Array.from(checkboxes).map(cb => cb.value);
+            sessionData.investments = userData.investments;
+        }
+        
+        // Calculate SIP
+        function calculateSIP(targetAmount, months, annualReturn) {
+            const monthlyRate = annualReturn / 12 / 100;
+            const sip = targetAmount * monthlyRate / (Math.pow(1 + monthlyRate, months) - 1);
+            return Math.round(sip);
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--secondary);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Generate analysis
+        function generateAnalysis() {
+            document.getElementById('loadingIcon').style.display = 'inline-block';
+            document.getElementById('analyzeText').textContent = ' Generating Analysis...';
+            
+            collectSessionData();
+            
+            setTimeout(() => {
+                const analysis = createDetailedAnalysis();
+                document.getElementById('analysisSection').innerHTML = analysis;
+                
+                document.getElementById('loadingIcon').style.display = 'none';
+                document.getElementById('analyzeText').textContent = '🤖 Generate AI Financial Analysis';
+                
+                document.getElementById('analysisSection').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        }
+        
+        // Create detailed analysis (reusing the comprehensive analysis from before)
+        function createDetailedAnalysis() {
+            const income = parseIndianNumber(document.getElementById('income').value);
+            const savings = parseIndianNumber(document.getElementById('savings').value);
+            const debt = parseIndianNumber(document.getElementById('debt').value);
+            const age = parseInt(document.getElementById('age').value) || 30;
+            const name = document.getElementById('userName').value || 'Friend';
+            const cityTier = document.getElementById('cityTier').value;
+            const riskProfile = document.getElementById('riskProfile').value;
+            const expenses = getTotalExpenses();
+            const monthlySavings = Math.max(0, income - expenses);
+            const savingsRate = income > 0 ? (monthlySavings / income * 100) : 0;
+            
+            // Get individual expenses
+            const expenseBreakdown = {};
+            const expenseFields = ['rent', 'groceries', 'food', 'transport', 'utilities', 'maid', 'laundry', 
+                                   'entertainment', 'subscriptions', 'medical', 'shopping', 'education', 
+                                   'emis', 'family', 'gym', 'other'];
+            expenseFields.forEach(field => {
+                expenseBreakdown[field] = parseIndianNumber(document.getElementById('exp-' + field).value);
+            });
+            
+            // Check if user is already doing well
+            const isDoingWell = savingsRate >= 30;
+            const hasGoodEmergencyFund = savings >= expenses * 6;
+            
+            return `
+                <!-- GREETING AND OVERVIEW -->
+                <div style="background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%); border-radius: 15px; padding: 25px; margin-bottom: 25px;">
+                    <h2 style="font-size: 24px; margin-bottom: 15px; color: var(--dark);">
+                        Hello ${name}! Here's Your Complete Financial Analysis 🚀
+                    </h2>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
+                        Based on your profile (Age ${age}, ${cityTier} city, ₹${numberToIndianFormat(income)} monthly income), 
+                        I've analyzed your finances. ${isDoingWell ? 'Great news - you\'re already doing exceptionally well!' : 'Let\'s optimize your finances together!'}
+                    </p>
+                </div>
+                
+                <!-- EXPENSE VISUALIZATION -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        📊 Your Monthly Expense Breakdown - Total: ₹${numberToIndianFormat(expenses)}
+                    </h2>
+                    ${generateExpenseVisualization(expenseBreakdown, expenses, income)}
+                </div>
+                
+                <!-- FINANCIAL HEALTH STATUS -->
+                ${isDoingWell ? `
+                <div style="background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%); border-radius: 15px; padding: 25px; margin-bottom: 25px;">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        🎉 Congratulations! You're in the Top 10% of Savers!
+                    </h2>
+                    <div style="font-size: 16px; line-height: 1.8;">
+                        • Your savings rate of ${savingsRate.toFixed(1)}% is excellent (ideal is 20-30%)<br>
+                        • You're saving ₹${numberToIndianFormat(monthlySavings)} monthly<br>
+                        ${hasGoodEmergencyFund ? '• Your emergency fund is fully funded!' : '• Keep building your emergency fund'}<br>
+                        • At this rate, you'll be financially independent in ${Math.round(25 - savingsRate/4)} years!
+                    </div>
+                </div>
+                ` : ''}
+                
+                <!-- IMMEDIATE ACTION PLAN -->
+                <div style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border: 2px solid #F59E0B; border-radius: 15px; padding: 25px; margin-bottom: 25px;">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        📅 Your Personalized Action Plan
+                    </h2>
+                    ${generateSmartMonthlyPlan(income, expenses, savings, monthlySavings, age, isDoingWell)}
+                </div>
+                
+                <!-- WHAT TO DO WITH YOUR MONEY -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        💡 Smart Ways to Use Your ₹${numberToIndianFormat(monthlySavings)}/month Surplus
+                    </h2>
+                    ${generateMoneyAllocationStrategy(monthlySavings, savings, expenses, age, isDoingWell)}
+                </div>
+                
+                ${!isDoingWell ? `
+                <!-- EXPENSE OPTIMIZATION (Only if needed) -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        ✂️ Optional: Ways to Save More (If Needed)
+                    </h2>
+                    ${generateSmartExpenseOptimization(expenseBreakdown, income, cityTier)}
+                </div>
+                ` : ''}
+                
+                <!-- GOAL ACHIEVEMENT ROADMAP -->
+                ${userData.goals.length > 0 ? `
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        🎯 How to Achieve Your Goals Faster
+                    </h2>
+                    ${generateImprovedGoalRoadmap(userData.goals, monthlySavings)}
+                </div>
+                ` : `
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        🎯 Suggested Financial Goals
+                    </h2>
+                    ${generateGoalSuggestions(income, expenses, age, savings)}
+                </div>
+                `}
+                
+                <!-- INVESTMENT RECOMMENDATIONS -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        📈 Your Investment Portfolio Plan
+                    </h2>
+                    ${generateImprovedInvestmentPlan(monthlySavings, age, riskProfile, savings)}
+                </div>
+                
+                ${!isDoingWell ? `
+                <!-- INCOME BOOST (Only if needed) -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        💰 Optional: Boost Your Income
+                    </h2>
+                    ${generateIncomeStrategies(income, age, cityTier)}
+                </div>
+                ` : ''}
+                
+                <!-- WEALTH BUILDING STRATEGIES -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        🏆 Advanced Wealth Building Strategies
+                    </h2>
+                    ${generateImprovedWealthStrategies(income, monthlySavings, age)}
+                </div>
+                
+                <!-- TAX SAVING -->
+                <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        📋 Tax Optimization Strategies
+                    </h2>
+                    ${generateTaxSavingStrategies(income)}
+                </div>
+                
+                <!-- 5-YEAR PROJECTION -->
+                <div style="background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%); border-radius: 15px; padding: 25px; margin-bottom: 25px;">
+                    <h2 style="font-size: 22px; margin-bottom: 20px; color: var(--dark);">
+                        🚀 Your Wealth Journey Projection
+                    </h2>
+                    ${generateImprovedWealthProjection(monthlySavings, savings, age)}
+                </div>
+                
+                <!-- FINAL MOTIVATION -->
+                <div style="background: var(--primary); color: white; border-radius: 15px; padding: 25px; text-align: center;">
+                    <h2 style="font-size: 24px; margin-bottom: 15px;">
+                        ${isDoingWell ? '🌟 Keep Up the Excellent Work, ' + name + '!' : '💪 You Can Do This, ' + name + '!'}
+                    </h2>
+                    <p style="font-size: 16px; line-height: 1.6;">
+                        ${isDoingWell ? 
+                            'You\'re already on the fast track to financial freedom. Stay consistent and you\'ll achieve all your goals!' :
+                            'Every journey starts with a single step. Start with one small action today, and build from there!'}
+                    </p>
+                </div>
+            `;
+        }
+        
+        // Generate expense visualization with chart
+        function generateExpenseVisualization(expenses, totalExpenses, income) {
+            // Calculate percentages
+            const expenseCategories = [
+                { name: 'Rent/EMI', value: expenses.rent, icon: '🏠', color: '#FF6B6B' },
+                { name: 'Groceries', value: expenses.groceries, icon: '🛒', color: '#4ECDC4' },
+                { name: 'Food & Dining', value: expenses.food, icon: '🍔', color: '#45B7D1' },
+                { name: 'Transport', value: expenses.transport, icon: '🚗', color: '#96CEB4' },
+                { name: 'Utilities', value: expenses.utilities, icon: '📱', color: '#FECA57' },
+                { name: 'Maid/Cook', value: expenses.maid, icon: '👩‍🍳', color: '#DDA0DD' },
+                { name: 'Entertainment', value: expenses.entertainment, icon: '🎬', color: '#98D8C8' },
+                { name: 'Medical', value: expenses.medical, icon: '🏥', color: '#FFB6C1' },
+                { name: 'Shopping', value: expenses.shopping, icon: '🛍️', color: '#87CEEB' },
+                { name: 'Family', value: expenses.family, icon: '👨‍👩‍👧', color: '#DEB887' },
+                { name: 'Others', value: expenses.laundry + expenses.subscriptions + expenses.education + expenses.emis + expenses.gym + expenses.other, 
+                  icon: '💡', color: '#B0B0B0' }
+            ].filter(cat => cat.value > 0)
+            .sort((a, b) => b.value - a.value);
+            
+            const savingsInfo = {
+                name: 'Monthly Savings',
+                value: Math.max(0, income - totalExpenses),
+                icon: '💰',
+                color: '#10B981'
+            };
+            
+            return `
+                <div style="margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, #F3F4F6, #E5E7EB); border-radius: 10px;">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;">
+                        <div>
+                            <div style="font-size: 24px; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(income)}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Monthly Income</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 24px; font-weight: bold; color: var(--danger);">₹${numberToIndianFormat(totalExpenses)}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Total Expenses</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 24px; font-weight: bold; color: var(--secondary);">₹${numberToIndianFormat(Math.max(0, income - totalExpenses))}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Monthly Savings</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">Expense Distribution</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                        ${expenseCategories.map(cat => {
+                            const percentage = ((cat.value / totalExpenses) * 100).toFixed(1);
+                            return `
+                                <div style="padding: 10px; background: white; border-radius: 8px; border-left: 4px solid ${cat.color};">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: 20px;">${cat.icon}</span>
+                                        <span style="font-weight: bold; color: ${cat.color};">${percentage}%</span>
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">
+                                        ${cat.name}
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: bold;">
+                                        ₹${numberToIndianFormat(cat.value)}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                
+                <div style="padding: 15px; background: white; border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px;">Visual Breakdown</h4>
+                    <div style="display: flex; height: 30px; border-radius: 5px; overflow: hidden;">
+                        ${expenseCategories.map(cat => {
+                            const width = (cat.value / totalExpenses) * 100;
+                            return `<div style="width: ${width}%; background: ${cat.color}; display: flex; align-items: center; justify-content: center;">
+                                ${width > 5 ? `<span style="font-size: 10px; color: white; font-weight: bold;">${width.toFixed(0)}%</span>` : ''}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 12px;">
+                        ${expenseCategories.map(cat => 
+                            `<div style="display: flex; align-items: center; gap: 5px;">
+                                <div style="width: 12px; height: 12px; background: ${cat.color}; border-radius: 2px;"></div>
+                                <span>${cat.icon} ${cat.name}</span>
+                            </div>`
+                        ).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Generate smart monthly plan based on user's situation
+        function generateSmartMonthlyPlan(income, expenses, savings, monthlySavings, age, isDoingWell) {
+            const emergencyFund = expenses * 6;
+            const emergencyGap = Math.max(0, emergencyFund - savings);
+            
+            if (monthlySavings <= 0) {
+                return `
+                    <div style="padding: 20px; background: white; border-radius: 10px; border: 2px solid var(--danger);">
+                        <h4 style="color: var(--danger); margin-bottom: 10px;">⚠️ Urgent: You're in Deficit</h4>
+                        <p>Your expenses exceed income by ₹${numberToIndianFormat(Math.abs(monthlySavings))}/month</p>
+                        <ol style="margin-top: 10px; padding-left: 20px;">
+                            <li>Immediately cut non-essential expenses</li>
+                            <li>Look for additional income sources</li>
+                            <li>Avoid new debts or EMIs</li>
+                            <li>Seek financial counseling if needed</li>
+                        </ol>
+                    </div>
+                `;
+            }
+            
+            let allocation = {
+                emergency: 0,
+                sips: 0,
+                ppf: 0,
+                others: 0
+            };
+            
+            if (emergencyGap > 0) {
+                allocation.emergency = Math.min(monthlySavings * 0.5, emergencyGap);
+                allocation.sips = monthlySavings * 0.3;
+                allocation.ppf = monthlySavings * 0.1;
+                allocation.others = monthlySavings * 0.1;
+            } else if (isDoingWell) {
+                allocation.emergency = monthlySavings * 0.1;
+                allocation.sips = monthlySavings * 0.6;
+                allocation.ppf = monthlySavings * 0.2;
+                allocation.others = monthlySavings * 0.1;
+            } else {
+                allocation.emergency = monthlySavings * 0.2;
+                allocation.sips = monthlySavings * 0.5;
+                allocation.ppf = monthlySavings * 0.2;
+                allocation.others = monthlySavings * 0.1;
+            }
+            
+            const totalAllocation = Object.values(allocation).reduce((sum, val) => sum + val, 0);
+            
+            return `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">Monthly Allocation of ₹${numberToIndianFormat(Math.round(monthlySavings))}</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="padding: 15px; background: white; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>🛡️ Emergency Fund</strong>
+                                <span style="color: var(--primary);">₹${numberToIndianFormat(Math.round(allocation.emergency))}</span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">
+                                ${emergencyGap > 0 ? `Need ${Math.ceil(emergencyGap/allocation.emergency)} months to complete` : 'Maintain as liquid'}
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 15px; background: white; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>📈 Mutual Fund SIPs</strong>
+                                <span style="color: var(--primary);">₹${numberToIndianFormat(Math.round(allocation.sips))}</span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">
+                                For long-term wealth creation
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 15px; background: white; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>🔒 PPF/Tax Saving</strong>
+                                <span style="color: var(--primary);">₹${numberToIndianFormat(Math.round(allocation.ppf))}</span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">
+                                Section 80C benefit + guaranteed returns
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 15px; background: white; border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>🎯 Goals/Others</strong>
+                                <span style="color: var(--primary);">₹${numberToIndianFormat(Math.round(allocation.others))}</span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">
+                                Short-term goals or opportunities
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 10px; border: 2px solid var(--secondary);">
+                    <strong style="color: var(--secondary);">✅ Total Monthly Allocation:</strong> 
+                    ₹${numberToIndianFormat(Math.round(totalAllocation))} 
+                    (Emergency: ${Math.round(allocation.emergency/totalAllocation*100)}%, 
+                    SIPs: ${Math.round(allocation.sips/totalAllocation*100)}%, 
+                    PPF: ${Math.round(allocation.ppf/totalAllocation*100)}%, 
+                    Others: ${Math.round(allocation.others/totalAllocation*100)}%)
+                </div>
+            `;
+        }
+        
+        // Generate money allocation strategy
+        function generateMoneyAllocationStrategy(monthlySavings, currentSavings, expenses, age, isDoingWell) {
+            if (monthlySavings <= 0) {
+                return '<p>First focus on reducing expenses to create surplus income.</p>';
+            }
+            
+            const strategies = [
+                {
+                    title: '🛡️ Emergency Fund First',
+                    allocation: currentSavings < expenses * 6 ? '50%' : '10%',
+                    amount: Math.round(monthlySavings * (currentSavings < expenses * 6 ? 0.5 : 0.1)),
+                    description: currentSavings < expenses * 6 ? 
+                        `Build to ₹${numberToIndianFormat(expenses * 6)} (6 months expenses)` :
+                        'Maintain your emergency fund'
+                },
+                {
+                    title: '📈 Growth Investments',
+                    allocation: isDoingWell ? '60%' : '40%',
+                    amount: Math.round(monthlySavings * (isDoingWell ? 0.6 : 0.4)),
+                    description: 'Equity mutual funds for wealth creation'
+                },
+                {
+                    title: '🔒 Safe Investments',
+                    allocation: '20%',
+                    amount: Math.round(monthlySavings * 0.2),
+                    description: 'PPF, FDs, Debt funds for stability'
+                },
+                {
+                    title: '🎁 Enjoy Life',
+                    allocation: isDoingWell ? '10%' : '5%',
+                    amount: Math.round(monthlySavings * (isDoingWell ? 0.1 : 0.05)),
+                    description: 'Guilt-free spending on experiences'
+                }
+            ];
+            
+            return strategies.map(s => `
+                <div style="margin-bottom: 15px; padding: 15px; background: var(--light); border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <div>
+                            <strong style="font-size: 16px;">${s.title}</strong>
+                            <div style="font-size: 13px; color: var(--text-secondary);">${s.description}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 20px; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(s.amount)}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">${s.allocation} of surplus</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Generate improved goal roadmap
+        function generateImprovedGoalRoadmap(goals, monthlySavings) {
+            if (goals.length === 0 || monthlySavings <= 0) {
+                return '<p style="text-align: center; padding: 20px;">Add financial goals to see personalized strategies</p>';
+            }
+            
+            return goals.map(goal => {
+                const monthlyNeeded = goal.amount / goal.timeline;
+                const sipAmount = monthlySavings > 0 ? calculateSIP(goal.amount, goal.timeline, 12) : 0;
+                const savings = monthlyNeeded - sipAmount;
+                
+                return `
+                    <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h4 style="font-size: 18px;">${getGoalIcon(goal.type)} ${goal.name}</h4>
+                            <div style="text-align: right;">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(goal.amount)}</div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">in ${goal.timeline} months</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <div style="padding: 15px; background: white; border-radius: 8px;">
+                                <h5 style="color: var(--danger); margin-bottom: 10px;">❌ Regular Savings</h5>
+                                <div style="font-size: 14px;">
+                                    <div>Monthly: ₹${numberToIndianFormat(Math.round(monthlyNeeded))}</div>
+                                    <div>Total: ₹${numberToIndianFormat(Math.round(monthlyNeeded * goal.timeline))}</div>
+                                </div>
+                            </div>
+                            
+                            <div style="padding: 15px; background: white; border-radius: 8px; border: 2px solid var(--secondary);">
+                                <h5 style="color: var(--secondary); margin-bottom: 10px;">✅ Smart SIP</h5>
+                                <div style="font-size: 14px;">
+                                    <div>Monthly: ₹${numberToIndianFormat(Math.round(sipAmount))}</div>
+                                    <div style="color: var(--secondary); font-weight: bold;">Save: ₹${numberToIndianFormat(Math.round(savings * goal.timeline))}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Generate goal suggestions if no goals added
+        function generateGoalSuggestions(income, expenses, age, currentSavings) {
+            const suggestions = [
+                {
+                    icon: '🛡️',
+                    title: 'Complete Emergency Fund',
+                    amount: Math.max(0, expenses * 6 - currentSavings),
+                    timeline: '6-12 months',
+                    priority: 'High'
+                },
+                {
+                    icon: '🏠',
+                    title: 'House Down Payment',
+                    amount: income * 12 * 3, // 3 years of income
+                    timeline: '3-5 years',
+                    priority: 'Medium'
+                },
+                {
+                    icon: '🏖️',
+                    title: 'Retirement Fund',
+                    amount: income * 12 * 20, // 20 years of income
+                    timeline: `${60 - age} years`,
+                    priority: 'High'
+                },
+                {
+                    icon: '✈️',
+                    title: 'Dream Vacation',
+                    amount: income * 3,
+                    timeline: '1-2 years',
+                    priority: 'Low'
+                }
+            ];
+            
+            return suggestions.map(s => `
+                <div style="margin-bottom: 15px; padding: 15px; background: var(--light); border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${s.icon} ${s.title}</strong>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                Timeline: ${s.timeline} | Priority: ${s.priority}
+                            </div>
+                        </div>
+                        <div style="font-size: 18px; font-weight: bold; color: var(--primary);">
+                            ₹${numberToIndianFormat(Math.round(s.amount))}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Generate improved investment plan
+        function generateImprovedInvestmentPlan(monthlySavings, age, riskProfile, currentSavings) {
+            if (monthlySavings <= 0) {
+                return '<p style="padding: 20px; text-align: center;">Create monthly surplus first to start investing</p>';
+            }
+            
+            const allocation = {
+                conservative: { equity: 30, debt: 50, gold: 10, others: 10 },
+                moderate: { equity: 50, debt: 30, gold: 10, others: 10 },
+                aggressive: { equity: 70, debt: 15, gold: 5, others: 10 }
+            }[riskProfile];
+            
+            const equityAmount = Math.round(monthlySavings * allocation.equity / 100);
+            const debtAmount = Math.round(monthlySavings * allocation.debt / 100);
+            const goldAmount = Math.round(monthlySavings * allocation.gold / 100);
+            const othersAmount = Math.round(monthlySavings * allocation.others / 100);
+            
+            return `
+                <div style="margin-bottom: 20px;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">Recommended Portfolio (Age ${age}, ${riskProfile} risk)</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #DBEAFE, #BFDBFE); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold; color: var(--primary);">${allocation.equity}%</div>
+                            <div style="font-size: 14px;">Equity</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(equityAmount)}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #F3F4F6, #E5E7EB); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold;">${allocation.debt}%</div>
+                            <div style="font-size: 14px;">Debt</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(debtAmount)}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold; color: var(--warning);">${allocation.gold}%</div>
+                            <div style="font-size: 14px;">Gold</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(goldAmount)}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #E5E7EB, #D1D5DB); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold;">${allocation.others}%</div>
+                            <div style="font-size: 14px;">Others</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(othersAmount)}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">Specific Fund Recommendations</h3>
+                    ${equityAmount > 0 ? `
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Equity Funds (₹${numberToIndianFormat(equityAmount)}/month)</h4>
+                        <div style="display: grid; gap: 10px;">
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <strong>UTI Nifty 50 Index</strong> - ₹${numberToIndianFormat(Math.round(equityAmount * 0.4))}
+                                <div style="font-size: 12px; color: var(--text-secondary);">Low cost index fund | 12-14% returns</div>
+                            </div>
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <strong>Parag Parikh Flexi Cap</strong> - ₹${numberToIndianFormat(Math.round(equityAmount * 0.6))}
+                                <div style="font-size: 12px; color: var(--text-secondary);">Active fund | 15-18% returns</div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    ${debtAmount > 0 ? `
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">Debt Instruments (₹${numberToIndianFormat(debtAmount)}/month)</h4>
+                        <div style="display: grid; gap: 10px;">
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <strong>PPF Account</strong> - ₹${numberToIndianFormat(Math.round(debtAmount * 0.6))}
+                                <div style="font-size: 12px; color: var(--text-secondary);">7.1% tax-free | Section 80C benefit</div>
+                            </div>
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <strong>HDFC Corporate Bond Fund</strong> - ₹${numberToIndianFormat(Math.round(debtAmount * 0.4))}
+                                <div style="font-size: 12px; color: var(--text-secondary);">7-9% returns | Low risk</div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        
+        // Generate improved wealth strategies
+        function generateImprovedWealthStrategies(income, monthlySavings, age) {
+            if (monthlySavings <= 0) {
+                return '<p style="padding: 20px; text-align: center;">Focus on creating monthly surplus first</p>';
+            }
+            
+            const strategies = [
+                {
+                    title: '📈 Power of Compounding',
+                    description: 'Start early, stay consistent',
+                    points: [
+                        `₹${numberToIndianFormat(monthlySavings)}/month at 12% = ₹${numberToIndianFormat(calculateFutureValue(0, monthlySavings, 12, 10))} in 10 years`,
+                        `₹${numberToIndianFormat(monthlySavings)}/month at 12% = ₹${numberToIndianFormat(calculateFutureValue(0, monthlySavings, 12, 20))} in 20 years`,
+                        `₹${numberToIndianFormat(monthlySavings)}/month at 12% = ₹${numberToIndianFormat(calculateFutureValue(0, monthlySavings, 12, 30))} in 30 years`
+                    ]
+                },
+                {
+                    title: '🚀 Step-Up SIP Strategy',
+                    description: 'Increase by 10% yearly',
+                    points: [
+                        `Year 1: ₹${numberToIndianFormat(monthlySavings)}/month`,
+                        `Year 2: ₹${numberToIndianFormat(Math.round(monthlySavings * 1.1))}/month`,
+                        `Year 5: ₹${numberToIndianFormat(Math.round(monthlySavings * 1.46))}/month`,
+                        'Result: 2x wealth vs regular SIP'
+                    ]
+                }
+            ];
+            
+            return strategies.map(s => `
+                <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px;">
+                    <h4 style="font-size: 16px; margin-bottom: 10px; color: var(--primary);">${s.title}</h4>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">${s.description}</p>
+                    <div style="padding: 15px; background: white; border-radius: 8px;">
+                        ${s.points.map(point => `<div style="margin: 5px 0; font-size: 13px;">• ${point}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('') + (monthlySavings > 0 ? `
+                <div style="padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 10px;">
+                    <h4 style="font-size: 18px; margin-bottom: 10px;">🏆 Your Path to ₹1 Crore:</h4>
+                    <div style="font-size: 14px; line-height: 1.6;">
+                        With ₹${numberToIndianFormat(monthlySavings)}/month at 12% returns:<br>
+                        • ₹10 Lakhs in ${calculateTimeToAmount(1000000, monthlySavings, 12)} years<br>
+                        • ₹50 Lakhs in ${calculateTimeToAmount(5000000, monthlySavings, 12)} years<br>
+                        • ₹1 Crore in ${calculateTimeToAmount(10000000, monthlySavings, 12)} years
+                    </div>
+                </div>
+            ` : '');
+        }
+        
+        // Generate improved wealth projection
+        function generateImprovedWealthProjection(monthlySavings, currentSavings, age) {
+            if (monthlySavings <= 0) {
+                return '<p style="padding: 20px; text-align: center;">Create monthly surplus to see wealth projections</p>';
+            }
+            
+            const projections = [];
+            for (let year = 1; year <= 5; year++) {
+                projections.push({
+                    year: year,
+                    conservative: calculateFutureValue(currentSavings, monthlySavings, 8, year),
+                    moderate: calculateFutureValue(currentSavings, monthlySavings, 12, year),
+                    aggressive: calculateFutureValue(currentSavings, monthlySavings, 15, year)
+                });
+            }
+            
+            const retirementAge = 60;
+            const yearsToRetirement = Math.max(1, retirementAge - age);
+            const retirementCorpus = calculateFutureValue(currentSavings, monthlySavings, 12, yearsToRetirement);
+            
+            return `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">Expected Wealth Growth</h4>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--light);">
+                                <th style="padding: 10px; text-align: left;">Year</th>
+                                <th style="padding: 10px; text-align: right;">Conservative (8%)</th>
+                                <th style="padding: 10px; text-align: right;">Moderate (12%)</th>
+                                <th style="padding: 10px; text-align: right;">Aggressive (15%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${projections.map(p => `
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 10px;">Year ${p.year}</td>
+                                    <td style="padding: 10px; text-align: right;">₹${numberToIndianFormat(p.conservative)}</td>
+                                    <td style="padding: 10px; text-align: right; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(p.moderate)}</td>
+                                    <td style="padding: 10px; text-align: right;">₹${numberToIndianFormat(p.aggressive)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 10px;">
+                    <h4 style="font-size: 20px; margin-bottom: 15px;">🎯 Retirement at Age ${retirementAge}</h4>
+                    <div style="font-size: 16px; line-height: 1.8;">
+                        <div>Expected Corpus: <strong style="font-size: 24px;">₹${retirementCorpus > 10000000 ? 
+                            (retirementCorpus/10000000).toFixed(2) + ' Crore' : 
+                            numberToIndianFormat(retirementCorpus)}</strong></div>
+                        <div>Monthly Income (@ 8% withdrawal): <strong>₹${numberToIndianFormat(Math.round(retirementCorpus * 0.08 / 12))}</strong></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Generate smart expense optimization (only if needed)
+        function generateSmartExpenseOptimization(expenses, income, cityTier) {
+            let suggestions = [];
+            const expenseRatio = Object.values(expenses).reduce((sum, val) => sum + val, 0) / income;
+            
+            // Only suggest if expense ratio is high
+            if (expenseRatio > 0.7) {
+                if (expenses.rent > income * 0.3) {
+                    suggestions.push({
+                        category: '🏠 Housing',
+                        current: expenses.rent,
+                        potential: Math.round(expenses.rent * 0.8),
+                        tips: ['Negotiate rent', 'Consider flatmates', 'Move to adjacent area']
+                    });
+                }
+                
+                if (expenses.food > income * 0.05) {
+                    suggestions.push({
+                        category: '🍔 Food & Dining',
+                        current: expenses.food,
+                        potential: Math.round(expenses.food * 0.6),
+                        tips: ['Cook at home 5 days/week', 'Use discount apps', 'Meal prep Sundays']
+                    });
+                }
+            }
+            
+            if (suggestions.length === 0) {
+                return '<p style="padding: 20px; text-align: center;">Your expenses are already well optimized! Keep it up!</p>';
+            }
+            
+            return suggestions.map(s => `
+                <div style="margin-bottom: 15px; padding: 15px; background: var(--light); border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong>${s.category}</strong>
+                        <span>Save ₹${numberToIndianFormat(s.current - s.potential)}/month</span>
+                    </div>
+                    <div style="font-size: 13px;">
+                        ${s.tips.map(tip => `• ${tip}`).join('<br>')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Calculate potential savings from expense optimization
+        function calculatePotentialSavings(expenses) {
+            let savings = 0;
+            if (expenses.rent > 10000) savings += expenses.rent * 0.15;
+            if (expenses.food > 2000) savings += expenses.food * 0.3;
+            if (expenses.transport > 3000) savings += expenses.transport * 0.25;
+            if (expenses.entertainment > 1500) savings += expenses.entertainment * 0.4;
+            if (expenses.subscriptions > 500) savings += expenses.subscriptions * 0.3;
+            if (expenses.shopping > 2000) savings += expenses.shopping * 0.35;
+            return Math.round(savings);
+        }
+        
+        // Generate detailed monthly plan
+        function generateDetailedMonthlyPlan(income, expenses, savings, monthlySavings, age) {
+            const emergencyFund = expenses * 6;
+            const emergencyGap = Math.max(0, emergencyFund - savings);
+            
+            let week1 = [], week2 = [], week3 = [], week4 = [];
+            
+            // Week 1: Foundation
+            week1.push({
+                day: 'Day 1-2',
+                task: 'Open High-Yield Savings Account',
+                action: 'Open Fi Money/Jupiter app (7% interest), complete KYC online',
+                amount: Math.min(savings * 0.2, 50000)
+            });
+            week1.push({
+                day: 'Day 3',
+                task: 'Download Expense Tracker',
+                action: 'Install Walnut/MoneyView, link all bank accounts',
+                amount: 0
+            });
+            
+            // Week 2: Investments
+            week2.push({
+                day: 'Day 8-9',
+                task: 'Start Your First SIP',
+                action: 'Open Groww/Zerodha, start UTI Nifty 50 Index',
+                amount: Math.max(1000, monthlySavings * 0.3)
+            });
+            week2.push({
+                day: 'Day 10',
+                task: 'Get Term Insurance',
+                action: 'Compare on PolicyBazaar (10x annual income coverage)',
+                amount: Math.round(income * 0.02)
+            });
+            
+            // Week 3: Optimization
+            week3.push({
+                day: 'Day 15',
+                task: 'Negotiate Bills',
+                action: 'Call providers for mobile/internet/subscription discounts',
+                amount: 500
+            });
+            week3.push({
+                day: 'Day 17',
+                task: 'Start Side Income',
+                action: 'Register on Upwork/Fiverr or explore freelancing',
+                amount: 0
+            });
+            
+            // Week 4: Growth
+            week4.push({
+                day: 'Day 22',
+                task: 'Open PPF Account',
+                action: 'Visit SBI/Post Office, start with ₹500',
+                amount: 500
+            });
+            week4.push({
+                day: 'Day 25',
+                task: 'Review & Adjust',
+                action: 'Check all expenses, increase SIP if possible',
+                amount: 0
+            });
+            
+            return `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                    <div style="background: white; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">📅 Week 1: Foundation</h4>
+                        ${week1.map(item => `
+                            <div style="margin-bottom: 10px; padding: 10px; background: var(--light); border-radius: 8px;">
+                                <strong>${item.day}: ${item.task}</strong>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 5px;">
+                                    ${item.action}
+                                    ${item.amount > 0 ? `<br>💰 Amount: ₹${numberToIndianFormat(item.amount)}` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">📅 Week 2: Investments</h4>
+                        ${week2.map(item => `
+                            <div style="margin-bottom: 10px; padding: 10px; background: var(--light); border-radius: 8px;">
+                                <strong>${item.day}: ${item.task}</strong>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 5px;">
+                                    ${item.action}
+                                    ${item.amount > 0 ? `<br>💰 Amount: ₹${numberToIndianFormat(item.amount)}` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">📅 Week 3: Optimization</h4>
+                        ${week3.map(item => `
+                            <div style="margin-bottom: 10px; padding: 10px; background: var(--light); border-radius: 8px;">
+                                <strong>${item.day}: ${item.task}</strong>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 5px;">
+                                    ${item.action}
+                                    ${item.amount > 0 ? `<br>💰 Savings: ₹${numberToIndianFormat(item.amount)}` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">📅 Week 4: Growth</h4>
+                        ${week4.map(item => `
+                            <div style="margin-bottom: 10px; padding: 10px; background: var(--light); border-radius: 8px;">
+                                <strong>${item.day}: ${item.task}</strong>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 5px;">
+                                    ${item.action}
+                                    ${item.amount > 0 ? `<br>💰 Amount: ₹${numberToIndianFormat(item.amount)}` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 10px; border: 2px solid var(--secondary);">
+                    <strong style="color: var(--secondary);">✅ Total Monthly Allocation:</strong> 
+                    ₹${numberToIndianFormat(Math.round(monthlySavings))} 
+                    (Emergency: ${emergencyGap > 0 ? '50%' : '10%'}, SIPs: ${emergencyGap > 0 ? '30%' : '60%'}, Others: 20%)
+                </div>
+            `;
+        }
+        
+        // Generate detailed expense optimization
+        function generateDetailedExpenseOptimization(expenses, income, cityTier) {
+            let suggestions = [];
+            
+            // Rent optimization
+            if (expenses.rent > income * 0.3) {
+                suggestions.push({
+                    category: '🏠 Housing (Currently: ₹' + numberToIndianFormat(expenses.rent) + ')',
+                    savings: Math.round(expenses.rent * 0.2),
+                    immediate: [
+                        'Negotiate with landlord for 10% reduction',
+                        'Consider moving to adjacent area (save 20-30%)',
+                        'Get flatmates to split rent'
+                    ],
+                    longterm: 'Move closer to office to save on transport too'
+                });
+            }
+            
+            // Food & Dining
+            if (expenses.food > 2000) {
+                suggestions.push({
+                    category: '🍔 Food & Dining (Currently: ₹' + numberToIndianFormat(expenses.food) + ')',
+                    savings: Math.round(expenses.food * 0.4),
+                    immediate: [
+                        'Cook breakfast at home (save ₹2000/month)',
+                        'Meal prep on Sundays for the week',
+                        'Limit eating out to weekends only',
+                        'Use Dineout/EazyDiner for 50% discounts'
+                    ],
+                    longterm: 'Invest in a good refrigerator and cooking equipment'
+                });
+            }
+            
+            // Transport
+            if (expenses.transport > 2000) {
+                suggestions.push({
+                    category: '🚗 Transportation (Currently: ₹' + numberToIndianFormat(expenses.transport) + ')',
+                    savings: Math.round(expenses.transport * 0.3),
+                    immediate: [
+                        'Use public transport 3 days a week',
+                        'Company cab sharing with colleagues',
+                        'Bike instead of car for short distances',
+                        'WFH negotiation for 2 days/week'
+                    ],
+                    longterm: 'Move closer to office or change to remote job'
+                });
+            }
+            
+            // Subscriptions
+            if (expenses.subscriptions > 500) {
+                suggestions.push({
+                    category: '📺 Subscriptions (Currently: ₹' + numberToIndianFormat(expenses.subscriptions) + ')',
+                    savings: Math.round(expenses.subscriptions * 0.5),
+                    immediate: [
+                        'Cancel unused subscriptions immediately',
+                        'Share Netflix/Prime with family (split cost)',
+                        'Use free alternatives (YouTube for entertainment)',
+                        'Annual plans instead of monthly (save 20%)'
+                    ],
+                    longterm: 'Stick to maximum 2 entertainment subscriptions'
+                });
+            }
+            
+            // Shopping
+            if (expenses.shopping > 2000) {
+                suggestions.push({
+                    category: '🛍️ Shopping (Currently: ₹' + numberToIndianFormat(expenses.shopping) + ')',
+                    savings: Math.round(expenses.shopping * 0.4),
+                    immediate: [
+                        'Uninstall shopping apps to reduce impulse buying',
+                        '48-hour rule: Wait 2 days before buying',
+                        'Buy only during sales (save 30-50%)',
+                        'Set monthly shopping budget in separate account'
+                    ],
+                    longterm: 'Focus on quality over quantity - buy less but better'
+                });
+            }
+            
+            const totalSavings = suggestions.reduce((sum, s) => sum + s.savings, 0);
+            
+            return suggestions.map(s => `
+                <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <strong style="font-size: 16px;">${s.category}</strong>
+                        <span style="background: var(--secondary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                            Save ₹${numberToIndianFormat(s.savings)}/mo
+                        </span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Do This Week:</strong>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            ${s.immediate.map(action => `<li style="margin: 3px 0; font-size: 14px;">${action}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div style="padding: 10px; background: white; border-radius: 8px; font-size: 13px;">
+                        <strong>Long-term Strategy:</strong> ${s.longterm}
+                    </div>
+                </div>
+            `).join('') + `
+                <div style="padding: 20px; background: linear-gradient(135deg, var(--secondary), #059669); color: white; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">
+                        Total Potential Savings: ₹${numberToIndianFormat(totalSavings)}/month
+                    </div>
+                    <div style="font-size: 14px;">
+                        That's ₹${numberToIndianFormat(totalSavings * 12)}/year - enough for a vacation or emergency fund!
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Generate positive reinforcement
+        function generatePositiveReinforcement(income, expenses, savings, monthlySavings, investments) {
+            let positives = [];
+            
+            const savingsRate = (monthlySavings / income) * 100;
+            if (savingsRate > 20) {
+                positives.push({
+                    icon: '💪',
+                    title: `Excellent Savings Rate: ${savingsRate.toFixed(1)}%`,
+                    detail: 'You\'re saving more than most Indians! Keep this up.'
+                });
+            }
+            
+            if (savings > expenses * 3) {
+                positives.push({
+                    icon: '🛡️',
+                    title: `Emergency Fund: ${Math.floor(savings/expenses)} months covered`,
+                    detail: 'Great job building your safety net! Aim for 6 months.'
+                });
+            }
+            
+            if (expenses < income * 0.7) {
+                positives.push({
+                    icon: '🎯',
+                    title: 'Living Below Your Means',
+                    detail: 'You\'re not falling into lifestyle inflation trap. Smart!'
+                });
+            }
+            
+            if (investments.length > 3) {
+                positives.push({
+                    icon: '📊',
+                    title: 'Diversified Investments',
+                    detail: 'Good job spreading risk across different assets!'
+                });
+            }
+            
+            if (positives.length === 0) {
+                positives.push({
+                    icon: '🌱',
+                    title: 'You\'ve Started Your Journey',
+                    detail: 'Taking the first step is the hardest. You\'re already ahead of those who haven\'t started!'
+                });
+            }
+            
+            return positives.map(p => `
+                <div style="margin-bottom: 15px; padding: 15px; background: white; border-radius: 10px; display: flex; gap: 15px; align-items: center;">
+                    <div style="font-size: 32px;">${p.icon}</div>
+                    <div>
+                        <strong style="font-size: 16px; color: var(--dark);">${p.title}</strong>
+                        <div style="font-size: 14px; color: var(--text-secondary); margin-top: 5px;">${p.detail}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Generate income strategies
+        function generateIncomeStrategies(currentIncome, age, cityTier) {
+            const strategies = [
+                {
+                    title: '📈 Primary Job Growth',
+                    timeframe: '3-6 months',
+                    potential: Math.round(currentIncome * 0.3),
+                    actions: [
+                        'Update resume with quantified achievements',
+                        'Apply to 5 companies paying 30-50% more',
+                        'Get AWS/Google certification (worth 20-30% hike)',
+                        'Ask for promotion with data on your impact',
+                        'Switch jobs every 2-3 years for optimal growth'
+                    ]
+                },
+                {
+                    title: '💻 Freelancing/Consulting',
+                    timeframe: '1-2 months',
+                    potential: Math.round(currentIncome * 0.4),
+                    actions: [
+                        'Create profile on Upwork, Fiverr, Toptal',
+                        'Start with competitive rates to build reviews',
+                        'Dedicate 2 hours daily after office',
+                        'Focus on one skill (writing/coding/design)',
+                        'Aim for $20-50/hour within 6 months'
+                    ]
+                },
+                {
+                    title: '📚 Online Teaching/Courses',
+                    timeframe: '2-3 months',
+                    potential: Math.round(currentIncome * 0.3),
+                    actions: [
+                        'Create course on Udemy/Skillshare',
+                        'Teach on Preply/Cambly (₹500-1500/hour)',
+                        'Start YouTube channel in your expertise',
+                        'Offer weekend workshops locally',
+                        'Build email list of 1000 students'
+                    ]
+                },
+                {
+                    title: '📱 Digital Products',
+                    timeframe: '3-4 months',
+                    potential: Math.round(currentIncome * 0.5),
+                    actions: [
+                        'Create templates/tools in your field',
+                        'Sell on Gumroad/Creative Market',
+                        'Build Instagram page with 10k followers',
+                        'Create and sell Notion templates',
+                        'Start newsletter with paid tier'
+                    ]
+                }
+            ];
+            
+            return strategies.map(s => `
+                <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <div>
+                            <strong style="font-size: 16px;">${s.title}</strong>
+                            <div style="font-size: 13px; color: var(--text-secondary);">Start in: ${s.timeframe}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 20px; font-weight: bold; color: var(--primary);">
+                                +₹${numberToIndianFormat(s.potential)}
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">per month</div>
+                        </div>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px;">
+                        <strong style="font-size: 14px; margin-bottom: 10px; display: block;">Action Steps:</strong>
+                        <ol style="margin: 0; padding-left: 20px;">
+                            ${s.actions.map(action => `
+                                <li style="margin: 5px 0; font-size: 13px; color: var(--text-secondary);">${action}</li>
+                            `).join('')}
+                        </ol>
+                    </div>
+                </div>
+            `).join('') + `
+                <div style="padding: 20px; background: var(--primary); color: white; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 18px; margin-bottom: 10px;">
+                        <strong>6-Month Income Target:</strong> ₹${numberToIndianFormat(Math.round(currentIncome * 1.5))} per month
+                    </div>
+                    <div style="font-size: 14px;">
+                        Pick ONE strategy and execute it fully. Don't try everything at once!
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Generate comprehensive investment plan
+        function generateComprehensiveInvestmentPlan(monthlySavings, age, riskProfile, currentSavings) {
+            const allocation = {
+                conservative: { equity: 30, debt: 50, gold: 10, others: 10 },
+                moderate: { equity: 50, debt: 30, gold: 10, others: 10 },
+                aggressive: { equity: 70, debt: 15, gold: 5, others: 10 }
+            }[riskProfile];
+            
+            const equityAmount = Math.round(monthlySavings * allocation.equity / 100);
+            const debtAmount = Math.round(monthlySavings * allocation.debt / 100);
+            const goldAmount = Math.round(monthlySavings * allocation.gold / 100);
+            const othersAmount = Math.round(monthlySavings * allocation.others / 100);
+            
+            return `
+                <div style="margin-bottom: 20px;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">Your Ideal Portfolio Allocation (Age ${age}, ${riskProfile} risk)</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;">
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #DBEAFE, #BFDBFE); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold; color: var(--primary);">${allocation.equity}%</div>
+                            <div style="font-size: 14px; margin: 5px 0;">Equity</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(equityAmount)}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #F3F4F6, #E5E7EB); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold; color: var(--dark);">${allocation.debt}%</div>
+                            <div style="font-size: 14px; margin: 5px 0;">Debt</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(debtAmount)}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold; color: var(--warning);">${allocation.gold}%</div>
+                            <div style="font-size: 14px; margin: 5px 0;">Gold</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(goldAmount)}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #E5E7EB, #D1D5DB); border-radius: 10px;">
+                            <div style="font-size: 28px; font-weight: bold; color: var(--text-secondary);">${allocation.others}%</div>
+                            <div style="font-size: 14px; margin: 5px 0;">Others</div>
+                            <div style="font-size: 16px; font-weight: bold;">₹${numberToIndianFormat(othersAmount)}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">🎯 Specific Fund Recommendations</h3>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Equity Funds (₹${numberToIndianFormat(equityAmount)}/month)</h4>
+                        <div style="display: grid; gap: 10px;">
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>UTI Nifty 50 Index Fund</strong>
+                                    <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(Math.round(equityAmount * 0.4))}</span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">
+                                    Expected Return: 12-14% | Expense: 0.20% | Risk: Low-Medium
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>Parag Parikh Flexi Cap Fund</strong>
+                                    <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(Math.round(equityAmount * 0.3))}</span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">
+                                    Expected Return: 15-18% | Expense: 0.77% | Risk: Medium
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>Axis Small Cap Fund</strong>
+                                    <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(Math.round(equityAmount * 0.3))}</span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">
+                                    Expected Return: 18-22% | Expense: 0.60% | Risk: High
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">Debt Instruments (₹${numberToIndianFormat(debtAmount)}/month)</h4>
+                        <div style="display: grid; gap: 10px;">
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>PPF (Public Provident Fund)</strong>
+                                    <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(Math.round(debtAmount * 0.5))}</span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">
+                                    Returns: 7.1% Tax-Free | Lock-in: 15 years | Tax Benefit: 80C
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>Corporate Bond Funds</strong>
+                                    <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(Math.round(debtAmount * 0.3))}</span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">
+                                    Returns: 7-9% | Low Risk | Good for 3-5 year goals
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <strong>Fixed Deposits</strong>
+                                    <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(Math.round(debtAmount * 0.2))}</span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">
+                                    Returns: 6-7% | No Risk | Good for emergency fund
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="color: var(--warning); margin-bottom: 10px;">Gold Investment (₹${numberToIndianFormat(goldAmount)}/month)</h4>
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>Sovereign Gold Bonds (SGB)</strong>
+                                <span style="color: var(--primary); font-weight: bold;">₹${numberToIndianFormat(goldAmount)}</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                Returns: Gold price + 2.5% interest | Tax benefits on maturity | Buy during RBI issues
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="padding: 20px; background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px;">📱 Apps to Use:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 14px;">
+                        <div><strong>Mutual Funds:</strong> Groww, Zerodha Coin, ET Money</div>
+                        <div><strong>Stocks:</strong> Zerodha, Upstox, Angel One</div>
+                        <div><strong>Gold:</strong> Google Pay, PhonePe (Digital Gold)</div>
+                        <div><strong>PPF:</strong> SBI YONO, Post Office App</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Generate wealth building strategies
+        function generateWealthBuildingStrategies(income, monthlySavings, age) {
+            const strategies = [
+                {
+                    title: '🎯 The 50-30-20 Rule',
+                    description: 'Simple budgeting that builds wealth automatically',
+                    breakdown: [
+                        `Needs (50%): ₹${numberToIndianFormat(Math.round(income * 0.5))} - Rent, food, transport`,
+                        `Wants (30%): ₹${numberToIndianFormat(Math.round(income * 0.3))} - Entertainment, shopping`,
+                        `Savings (20%): ₹${numberToIndianFormat(Math.round(income * 0.2))} - Investments, emergency fund`
+                    ]
+                },
+                {
+                    title: '📈 The Power of Compounding',
+                    description: 'Start early, stay consistent, become wealthy',
+                    breakdown: [
+                        `₹${numberToIndianFormat(monthlySavings)}/month at 12% = ₹${numberToIndianFormat(calculateFutureValue(0, monthlySavings, 12, 10))} in 10 years`,
+                        `₹${numberToIndianFormat(monthlySavings)}/month at 12% = ₹${numberToIndianFormat(calculateFutureValue(0, monthlySavings, 12, 20))} in 20 years`,
+                        `₹${numberToIndianFormat(monthlySavings)}/month at 12% = ₹${numberToIndianFormat(calculateFutureValue(0, monthlySavings, 12, 30))} in 30 years`
+                    ]
+                },
+                {
+                    title: '🚀 Step-Up SIP Strategy',
+                    description: 'Increase investments by 10% every year',
+                    breakdown: [
+                        `Year 1: ₹${numberToIndianFormat(monthlySavings)}/month`,
+                        `Year 2: ₹${numberToIndianFormat(Math.round(monthlySavings * 1.1))}/month`,
+                        `Year 5: ₹${numberToIndianFormat(Math.round(monthlySavings * 1.46))}/month`,
+                        `Result: 2x wealth vs regular SIP`
+                    ]
+                },
+                {
+                    title: '💎 Create Multiple Income Streams',
+                    description: 'Don\'t depend on one source',
+                    breakdown: [
+                        'Primary Job: 60% of income',
+                        'Freelancing: 20% of income',
+                        'Investments: 15% of income',
+                        'Business/Other: 5% of income'
+                    ]
+                }
+            ];
+            
+            return strategies.map(s => `
+                <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px;">
+                    <h4 style="font-size: 16px; margin-bottom: 10px; color: var(--primary);">${s.title}</h4>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">${s.description}</p>
+                    <div style="padding: 15px; background: white; border-radius: 8px;">
+                        ${s.breakdown.map(item => `
+                            <div style="margin: 5px 0; font-size: 13px;">• ${item}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `
+                <div style="padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 10px;">
+                    <h4 style="font-size: 18px; margin-bottom: 10px;">🏆 Your Path to ₹1 Crore:</h4>
+                    <div style="font-size: 14px; line-height: 1.6;">
+                        With ₹${numberToIndianFormat(monthlySavings)}/month at 12% returns:<br>
+                        • You'll reach ₹10 Lakhs in ${calculateTimeToAmount(1000000, monthlySavings, 12)} years<br>
+                        • You'll reach ₹50 Lakhs in ${calculateTimeToAmount(5000000, monthlySavings, 12)} years<br>
+                        • You'll reach ₹1 Crore in ${calculateTimeToAmount(10000000, monthlySavings, 12)} years<br>
+                        <strong>Start TODAY - every month delayed costs you lakhs!</strong>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Generate detailed goal roadmap
+        function generateDetailedGoalRoadmap(goals, monthlySavings) {
+            if (goals.length === 0) return '<p>No goals added yet</p>';
+            
+            return goals.map(goal => {
+                const monthlyNeeded = Math.ceil(goal.amount / goal.timeline);
+                const sipAmount = calculateSIP(goal.amount, goal.timeline, 12);
+                const savings = monthlyNeeded - sipAmount;
+                
+                return `
+                    <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h4 style="font-size: 18px;">${getGoalIcon(goal.type)} ${goal.name}</h4>
+                            <div style="text-align: right;">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(goal.amount)}</div>
+                                <div style="font-size: 13px; color: var(--text-secondary);">in ${goal.timeline} months</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <div style="padding: 15px; background: white; border-radius: 8px;">
+                                <h5 style="color: var(--danger); margin-bottom: 10px;">❌ Regular Savings Approach</h5>
+                                <div style="font-size: 14px;">
+                                    <div>Monthly Required: ₹${numberToIndianFormat(monthlyNeeded)}</div>
+                                    <div>Total Investment: ₹${numberToIndianFormat(monthlyNeeded * goal.timeline)}</div>
+                                    <div>Returns: ₹0</div>
+                                </div>
+                            </div>
+                            
+                            <div style="padding: 15px; background: white; border-radius: 8px; border: 2px solid var(--secondary);">
+                                <h5 style="color: var(--secondary); margin-bottom: 10px;">✅ Smart SIP Approach</h5>
+                                <div style="font-size: 14px;">
+                                    <div>Monthly SIP: ₹${numberToIndianFormat(sipAmount)}</div>
+                                    <div>Total Investment: ₹${numberToIndianFormat(sipAmount * goal.timeline)}</div>
+                                    <div style="color: var(--secondary); font-weight: bold;">You Save: ₹${numberToIndianFormat(savings * goal.timeline)}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border-radius: 8px;">
+                            <strong>Recommended Fund for This Goal:</strong>
+                            ${goal.timeline <= 36 ? 
+                                'HDFC Short Term Debt Fund (Low risk, 7-8% returns)' : 
+                                'UTI Nifty 50 Index Fund (Medium risk, 12-14% returns)'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Generate tax saving strategies
+        function generateTaxSavingStrategies(income) {
+            const annualIncome = income * 12;
+            const oldTax = calculateTax(annualIncome, 'old');
+            const newTax = calculateTax(annualIncome, 'new');
+            const maxSaving = Math.min(46800, annualIncome * 0.3);
+            
+            return `
+                <div style="margin-bottom: 20px; padding: 20px; background: var(--light); border-radius: 10px;">
+                    <h4 style="margin-bottom: 15px;">Your Tax Situation (Annual Income: ₹${numberToIndianFormat(annualIncome)})</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <div style="padding: 15px; background: white; border-radius: 8px;">
+                            <h5>Old Tax Regime</h5>
+                            <div style="font-size: 20px; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(oldTax)}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">With deductions</div>
+                        </div>
+                        <div style="padding: 15px; background: white; border-radius: 8px;">
+                            <h5>New Tax Regime</h5>
+                            <div style="font-size: 20px; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(newTax)}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">No deductions</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">💰 Section 80C - Save up to ₹${numberToIndianFormat(maxSaving)}</h4>
+                    <div style="display: grid; gap: 10px;">
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>ELSS Mutual Funds</strong>
+                                <span>Max ₹1,50,000</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                Best option: Tax saving + 12-15% returns + Lowest lock-in (3 years)
+                            </div>
+                        </div>
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>PPF</strong>
+                                <span>Max ₹1,50,000</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                7.1% tax-free returns, 15-year lock-in, very safe
+                            </div>
+                        </div>
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>Life Insurance Premium</strong>
+                                <span>Your premium amount</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                Only term insurance recommended, avoid ULIPs
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">🏥 Other Deductions</h4>
+                    <div style="display: grid; gap: 10px;">
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <strong>Section 80D - Health Insurance</strong>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                ₹25,000 (self) + ₹25,000 (parents) + ₹5,000 (health checkup)
+                            </div>
+                        </div>
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <strong>Section 80CCD(1B) - NPS</strong>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                Additional ₹50,000 deduction for National Pension System
+                            </div>
+                        </div>
+                        <div style="padding: 15px; background: var(--light); border-radius: 8px;">
+                            <strong>HRA Exemption</strong>
+                            <div style="font-size: 13px; color: var(--text-secondary);">
+                                If paying rent, claim up to 50% of basic salary (metro) or 40% (non-metro)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="padding: 20px; background: linear-gradient(135deg, var(--secondary), #059669); color: white; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 18px; margin-bottom: 10px;">
+                        <strong>Your Action Plan:</strong>
+                    </div>
+                    <div style="font-size: 14px;">
+                        1. Invest ₹12,500/month in ELSS funds (₹1.5L/year)<br>
+                        2. Buy health insurance if not covered by employer<br>
+                        3. Submit rent receipts to HR for HRA exemption<br>
+                        <strong>Total Potential Tax Saving: ₹${numberToIndianFormat(maxSaving)}/year</strong>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Calculate tax
+        function calculateTax(income, regime) {
+            // Simplified tax calculation
+            if (regime === 'old') {
+                if (income <= 250000) return 0;
+                if (income <= 500000) return (income - 250000) * 0.05;
+                if (income <= 1000000) return 12500 + (income - 500000) * 0.2;
+                return 112500 + (income - 1000000) * 0.3;
+            } else {
+                if (income <= 300000) return 0;
+                if (income <= 600000) return (income - 300000) * 0.05;
+                if (income <= 900000) return 15000 + (income - 600000) * 0.1;
+                if (income <= 1200000) return 45000 + (income - 900000) * 0.15;
+                if (income <= 1500000) return 90000 + (income - 1200000) * 0.2;
+                return 150000 + (income - 1500000) * 0.3;
+            }
+        }
+        
+        // Generate wealth projection
+        function generateWealthProjection(monthlySavings, currentSavings, age) {
+            const projections = [];
+            for (let year = 1; year <= 5; year++) {
+                projections.push({
+                    year: year,
+                    conservative: calculateFutureValue(currentSavings, monthlySavings, 8, year),
+                    moderate: calculateFutureValue(currentSavings, monthlySavings, 12, year),
+                    aggressive: calculateFutureValue(currentSavings, monthlySavings, 15, year)
+                });
+            }
+            
+            const retirementAge = 60;
+            const yearsToRetirement = Math.max(1, retirementAge - age);
+            const retirementCorpus = calculateFutureValue(currentSavings, monthlySavings, 12, yearsToRetirement);
+            
+            return `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">Expected Wealth Growth (with ₹${numberToIndianFormat(monthlySavings)}/month investment)</h4>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--light);">
+                                    <th style="padding: 10px; text-align: left;">Year</th>
+                                    <th style="padding: 10px; text-align: right;">Conservative (8%)</th>
+                                    <th style="padding: 10px; text-align: right;">Moderate (12%)</th>
+                                    <th style="padding: 10px; text-align: right;">Aggressive (15%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${projections.map(p => `
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 10px;">Year ${p.year}</td>
+                                        <td style="padding: 10px; text-align: right;">₹${numberToIndianFormat(p.conservative)}</td>
+                                        <td style="padding: 10px; text-align: right; font-weight: bold; color: var(--primary);">₹${numberToIndianFormat(p.moderate)}</td>
+                                        <td style="padding: 10px; text-align: right;">₹${numberToIndianFormat(p.aggressive)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div style="padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 10px;">
+                    <h4 style="font-size: 20px; margin-bottom: 15px;">🎯 Your Retirement at Age ${retirementAge}</h4>
+                    <div style="font-size: 16px; line-height: 1.8;">
+                        <div>Expected Corpus: <strong style="font-size: 24px;">₹${retirementCorpus > 10000000 ? 
+                            (retirementCorpus/10000000).toFixed(2) + ' Crore' : 
+                            (retirementCorpus/100000).toFixed(2) + ' Lakh'}</strong></div>
+                        <div>Monthly Income from Corpus (@ 8% withdrawal): <strong>₹${numberToIndianFormat(Math.round(retirementCorpus * 0.08 / 12))}</strong></div>
+                        <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                            💡 <strong>Pro Tip:</strong> Increase your SIP by 10% every year to retire 5 years earlier!
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Calculate future value
+        function calculateFutureValue(principal, monthlyContribution, annualReturn, years) {
+            const monthlyRate = annualReturn / 12 / 100;
+            const months = years * 12;
+            
+            const fvPrincipal = principal * Math.pow(1 + monthlyRate, months);
+            const fvContributions = monthlyContribution * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+            
+            return Math.round(fvPrincipal + fvContributions);
+        }
+        
+        // Calculate time to reach amount
+        function calculateTimeToAmount(targetAmount, monthlySaving, annualReturn) {
+            if (monthlySaving <= 0) return 'Never';
+            const monthlyRate = annualReturn / 12 / 100;
+            const months = Math.log(1 + (targetAmount * monthlyRate) / monthlySaving) / Math.log(1 + monthlyRate);
+            return (months / 12).toFixed(1);
+        }
+    </script>
+</body>
+</html>
